@@ -1,28 +1,28 @@
-## Developer: {Full Name}
+## Developer
 
-Closes #{ISSUE NUMBER HERE}
+{Your Name}
 
-### Pull Request Summary
+Closes #{ISSUE_NUMBER}
 
-{Describe the purpose of your pull request}
+## What changed?
 
-### Modifications
+{Brief description of what you built or fixed}
 
-{list out the files created/modified and a brief description of what was changed}
+## How to test
 
-### Testing Considerations
+{Steps for reviewers to verify your changes work}
 
-{list out what you have tested and what the reviewer should verify}
+1. ...
+2. ...
+3. ...
 
-### Pull Request Checklist
+## Screenshots
 
-- [ ] Code is neat, readable, and works
-- [ ] Comments are appropriate
-- [ ] The commit messages follows our [guidelines](https://app.notion.com/p/h4i/Git-Commits-Pull-Requests-246197abf07b80edb9a0c7a45d01bbc8?source=copy_link)
-- [ ] The developer name is specified
-- [ ] The summary is completed
-- [ ] Assign reviewers
+{Optional: Add screenshots or screen recording}
 
-### Screenshots/Screencast
+## Checklist
 
-{put screenshots of your change, or even better a screencast displaying the functionality}
+- [ ] Code works and is readable
+- [ ] Tested locally
+- [ ] Commits follow [conventional commits](https://www.conventionalcommits.org/)
+- [ ] Assigned reviewers

@@ -1,0 +1,36 @@
+flowchart TB
+    User["<b>User</b><br/>(Member or Staff)"]
+
+    Portal["<b>PRFC Member Portal</b><br/>[External Site]<br/><br/>Member authentication"]
+
+    App["<b>PRFC Outreach</b><br/>[Next.js App]<br/><br/>Referrals, contact groups,<br/>messaging, events, notifications"]
+
+    MySQL[("<b>MySQL</b><br/>[Database]<br/><br/>App tables: referrals, groups,<br/>messages, events")]
+
+    Redis["<b>Upstash Redis</b><br/>[Cache]<br/><br/>Rate limiting, email quota,<br/>idempotency"]
+
+    Brevo["<b>Brevo</b><br/>[Email API]<br/><br/>Sends email over REST"]
+
+    Twilio["<b>Twilio</b><br/>[SMS API]<br/><br/>Sends SMS (disabled at launch)"]
+
+    User -->|logs in| Portal
+    Portal -.->|token handoff| App
+    User -->|public referral form| App
+    App -->|SQL| MySQL
+    App -->|HTTPS| Redis
+    App -->|HTTPS| Brevo
+    App -.->|SMS| Twilio
+
+    Brevo ~~~ Legend
+    Twilio ~~~ Legend
+
+    subgraph Legend[" "]
+        direction LR
+        L1["Active"]
+        L2["Not active yet"]
+        L1 ~~~ L2
+    end
+
+    style Twilio stroke-dasharray: 5 5
+    style L2 stroke-dasharray: 5 5
+    style Legend fill:none,stroke:#ccc
