@@ -1,0 +1,15 @@
+flowchart LR
+    Browser["Browser"]
+    Proxy["src/proxy.ts<br/>(cookie-presence gate)"]
+    Router["App Router<br/>(pages, layouts)"]
+    Handler["Server Actions / API Routes<br/>(verifySession via DAL)"]
+    Services["Services<br/>(business logic, server-only)"]
+    Prisma["Prisma ORM"]
+    MySQL[("MySQL")]
+
+    Browser --> Proxy
+    Proxy --> Router
+    Router --> Handler
+    Handler --> Services
+    Services --> Prisma
+    Prisma --> MySQL
