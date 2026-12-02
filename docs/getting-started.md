@@ -103,7 +103,7 @@ npm run dev
 
 Visit [http://localhost:3000](http://localhost:3000). You should see the public referral form.
 
-**Logging in for protected pages is currently a gap.** The app gates protected pages (home, groups, events, messages) behind a signed portal session. The local mock-portal that used to mint dev tokens was removed during production hardening, and a human-facing local-login flow is not wired up yet. The e2e suite works around this by minting the `prfc_auth` session cookie directly in `e2e/auth.setup.ts`, so the authenticated tests still run, but there is no dev UI for a person to log in. Until one lands, you can run the public referral form locally, while reaching protected pages in a browser needs either a real portal click-through or a manually set session cookie. This is a known item for the next team.
+**Logging in locally:** protected pages (home, groups, events, messages) need a portal session, and the real portal isn't reachable locally. Open any protected page, and on the "Sign in required" page click **Sign in as admin** or **Sign in as member**. You can also go straight to [/api/dev/login?as=admin](http://localhost:3000/api/dev/login?as=admin) or `?as=member`. Sessions last one hour; click again when it expires. The route only works under `npm run dev` with `USE_MOCK_MEMBER_API` not set to `false`, and returns 404 everywhere else, including production builds.
 
 ## IDE Setup
 
